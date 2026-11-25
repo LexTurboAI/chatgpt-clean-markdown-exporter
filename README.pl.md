@@ -2,6 +2,30 @@
 
 Lekki userscript do Tampermonkey/Violentmonkey, który eksportuje pojedynczą rozmowę ChatGPT do czystego, tekstowego Markdowna.
 
+## Wersje
+
+| Wersja | Plik | Instalacja | Domyślny wynik |
+|---|---|---|---|
+| **2.0.0 — Clean Export Edition** (zalecana) | `ChatGPT-Clean-Markdown-Exporter-v2.0.user.js` | [Zainstaluj 2.0](https://github.com/LexTurboAI/chatgpt-clean-markdown-exporter/raw/main/ChatGPT-Clean-Markdown-Exporter-v2.0.user.js) | wyłącznie treść rozmowy, bez znaczników po obrazach |
+| 0.1.0 (oryginał) | `ChatGPT-Clean-Markdown-Exporter.user.js` | [Zainstaluj 0.1.0](https://github.com/LexTurboAI/chatgpt-clean-markdown-exporter/raw/main/ChatGPT-Clean-Markdown-Exporter.user.js) | tekst + placeholdery `[IMAGE REMOVED: ...]` |
+
+Obie wersje są niezależnymi skryptami: można je mieć zainstalowane jednocześnie,
+a aktualizacja jednej nigdy nie nadpisze drugiej. Wszystkie wydania: [GitHub Releases](https://github.com/LexTurboAI/chatgpt-clean-markdown-exporter/releases).
+
+### Co nowego w 2.0
+
+- **Tryb CLEAN (domyślny, przycisk `MD2`):** brak `[IMAGE REMOVED: ...]`,
+  `[MEDIA REMOVED: ...]`, `[Unsupported content: ...]`, `[audio]`, brak Base64,
+  brak linków do obrazów `sandbox:`, brak pustych bloków po usuniętych obrazach.
+  Wiadomość zawierająca wyłącznie obraz znika w całości.
+- **Tryb ARCHIVE (tylko z menu userscriptu):** dotychczasowy styl z placeholderami obrazów.
+- Tokeny cytowań z wyszukiwania stają się linkami źródłowymi Markdown zamiast „krzaków”.
+- Dokumenty Canvas są eksportowane (0.1.0 je gubiła).
+- Tekst wpisany ręcznie nigdy nie jest usuwany, nawet jeśli wygląda jak znacznik
+  (np. gdy rozmawiasz o `[IMAGE REMOVED: user-upload]`). Bloki kodu nie są modyfikowane.
+
+Szczegóły: [CHANGELOG.md](CHANGELOG.md), raport z testów: [docs/TEST_REPORT.pl.md](docs/TEST_REPORT.pl.md).
+
 Narzędzie powstało dla pracy mobilnej i terenowej: kiedy eksport rozmowy puchnie przez obrazy Base64, telefon dostaje zadyszki, edytory Markdown się dławią, a cały workflow zaczyna przypominać walkę z hydrą.
 
 ## Po co to istnieje
@@ -17,6 +41,9 @@ Ten skrypt robi odwrotnie:
 - zamienia obrazy i nieobsługiwane media na czytelne placeholdery.
 
 ## Funkcje
+
+Poniższa lista opisuje 0.1.0. Wersja 2.0 zachowuje wszystko, ale domyślnie
+nie wstawia placeholderów obrazów (zob. „Co nowego w 2.0”).
 
 - Eksport aktualnej rozmowy ChatGPT do pliku `.md`.
 - Pływający przycisk `MD` w interfejsie ChatGPT.
@@ -34,11 +61,15 @@ Ten skrypt robi odwrotnie:
 
 ## Instalacja
 
+Instrukcja krok po kroku: [docs/INSTALLATION.pl.md](docs/INSTALLATION.pl.md).
+
 1. Zainstaluj Tampermonkey albo Violentmonkey w przeglądarce.
-2. Otwórz `ChatGPT-Clean-Markdown-Exporter.user.js`.
-3. Zainstaluj userscript.
-4. Otwórz konkretną rozmowę ChatGPT.
-5. Kliknij pływający przycisk `MD` albo użyj menu userscriptu.
+2. Kliknij [Zainstaluj 2.0](https://github.com/LexTurboAI/chatgpt-clean-markdown-exporter/raw/main/ChatGPT-Clean-Markdown-Exporter-v2.0.user.js)
+   (albo [Zainstaluj 0.1.0](https://github.com/LexTurboAI/chatgpt-clean-markdown-exporter/raw/main/ChatGPT-Clean-Markdown-Exporter.user.js)) i potwierdź instalację.
+3. Otwórz konkretną rozmowę ChatGPT.
+4. Wersja 2.0: kliknij zielony przycisk `MD2` (eksport CLEAN) albo użyj menu
+   userscriptu: `Export Clean Markdown (2.0)` / `Export Archive Markdown with image markers (2.0)`.
+   Wersja 0.1.0: niebieski przycisk `MD`.
 
 ## Uwagi przeglądarkowe
 
